@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Textura: support</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<nav><a href="./" aria-current="page">Support</a><a href="manual.html">Manual</a><a href="privacy.html">Privacy</a></nav>
+<p class="mark">TEXTUR<span>A</span></p>
+<p class="sub">A physically modelled texture synthesizer for iPad and iPhone, as an app and as an Audio Unit.</p>
+
+<div class="card">
+<h2>Contact</h2>
+<p>Questions, problems or ideas:
+<a href="https://github.com/leonardoMirabal/leo-ios-apps/issues/new?template=textura.yml">open an issue</a>
+(a free GitHub account is needed; what you write there is public). Please say which device and iOS version you use,
+and whether you play Textura on its own or as an Audio Unit inside another app (and which one).</p>
+</div>
+
+<h2>Common questions</h2>
+<p><strong>No sound.</strong> Check the volume and the ring/silent switch. Check that a lane is playing: its event
+line moves, and STOP ALL is not engaged. In SETTINGS, try a larger audio buffer.</p>
+<p><strong>Do I need a keyboard?</strong> No. Load a preset and the place plays on its own. Notes from a MIDI
+keyboard change the size or the pitch of a lane's events: each lane listens on its own MIDI channel.</p>
+<p><strong>Playing from a MIDI keyboard.</strong> Connect a USB MIDI keyboard (with an adapter if needed). Textura
+listens to every MIDI source the device offers, including a Bluetooth MIDI device once another app has paired it, and other apps can play
+it through its own MIDI input, named Textura.</p>
+<p><strong>Using it in another music app.</strong> Textura appears as an Audio Unit instrument (Leo Mirabal: Textura)
+in apps that host them. Its factory presets are in the host's preset menu, and the host saves its state with your
+project.</p>
+<p><strong>Playing in the background.</strong> SETTINGS has PLAY IN BACKGROUND and MIX WITH OTHER APPS.</p>
+<p><strong>Crackles.</strong> Choose a larger audio buffer in SETTINGS, or play fewer lanes at once on older
+devices.</p>
+
+<footer>© 2026 Leonardo Mirabal</footer>
+</main>
+</body>
+</html>

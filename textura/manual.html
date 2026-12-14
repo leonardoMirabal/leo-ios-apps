@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Textura: manual</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<nav><a href="./">Support</a><a href="manual.html" aria-current="page">Manual</a><a href="privacy.html">Privacy</a></nav>
+<p class="mark">TEXTUR<span>A</span></p>
+<p class="sub">The manual for iPad and iPhone: the app and the Audio Unit.</p>
+
+<div class="card">
+<p>Textura makes the sounds of places, each computed as it plays from a physical model of its source: rain, water,
+stones and sand, ice and glass, fire, wood, wind, storms, insects and birds. There are no recordings in the app. Each
+sound plays as a cloud of small events, and no two events are alike.</p>
+</div>
+
+<h2>Your first sound</h2>
+<ol>
+<li><strong>Load a place.</strong> Touch the preset name at the top. PRESETS opens: pick a bank on the left (Rain,
+Storm, Coast and more, YOURS, LANDSCAPES), then a preset, and touch LOAD. A double tap loads it too. The arrows beside
+the name step through the factory presets.</li>
+<li><strong>Listen.</strong> No notes are needed: the lanes play on their own. A lane's event line moves as it plays.
+A landscape starts stopped: touch PLAY ALL.</li>
+<li><strong>Move a sound.</strong> Drag its dot on the MAP: left and right is its pan, up is farther away. Far sounds
+are quieter and darker, as outdoors.</li>
+<li><strong>Busier or calmer.</strong> Touch a lane's HOW MANY and HOW ACTIVE blocks.</li>
+<li><strong>Another sound.</strong> CHANGE ENGINE (or a lane's swap key) opens the ten families. The lane plays each
+sound you touch; KEEP keeps it, CANCEL puts the lane back.</li>
+</ol>
+
+<h2>The window</h2>
+<p><strong>The top bar</strong> (on iPhone: the ••• menu beside the preset name): HELP, the preset name and its arrows,
+SAVE, UNDO, PLAY ALL / STOP ALL, MUTE ALL, the dice and its RANDOM list, SETTINGS.</p>
+<p><strong>The lanes.</strong> Up to 16, one sound each. LANES (− and +) sets how many are in use. Each row has its
+sound's name, its event line, HOW MANY, HOW ACTIVE, its dice, play / stop, M (mute) and S (solo). A tap on a lane's
+name selects it.</p>
+<p><strong>The place.</strong> Three views: MAP (from above, YOU at the bottom), SPACE (the same place in perspective,
+each lane's events drifting toward the horizon) and M/S (the stereo picture of the whole mix: L, R, MID, SIDE and the
+correlation).</p>
+<p><strong>The strip</strong> opens a page for each part, left to right as the sound goes through them: SOUND (the
+selected lane's controls, each named for what it does to the sound), COMP, DRIVE, FILTER (high pass then low pass),
+DELAY (a grain delay), REVERB, M/S, MOVE (the movement) and OUT (headphones or speakers). A page with more controls
+has arrows to its second page.</p>
+
+<h2>Movement</h2>
+<p>Eight LFOs, two envelopes and two followers move controls over time. <strong>Hold a slider</strong> for 0.6 s to
+link it to a source: a red line grows under its track, then LINK opens; pick a source (tap outside to cancel). A control that
+moves shows it in red, with its source's name. MOVE shows each source, its shape and what it moves.</p>
+
+<h2>Random and undo</h2>
+<p>A lane's dice gives that lane a new sound (an empty lane gets one and starts playing). The dice in the top bar rolls
+the whole place; its arrow opens RANDOM, where four ticks pick what a roll changes: ENGINES, SOUND, EFFECTS, MOVEMENT.
+A roll keeps the lanes, their levels, pans, HOW MANY, HOW ACTIVE and MIDI channels, and keeps the levels even. UNDO
+takes a roll or a load back.</p>
+
+<h2>Presets</h2>
+<p>110 factory presets in eleven banks, and the ten landscapes to start from. SAVE keeps the place as your own preset
+(YOURS). In the app, your presets and the current place are kept between launches. In a host, they are saved with the
+host's project. Under PRESETS, LOADING sets what a preset brings: EFFECTS ON LOAD (ALWAYS, SMART: until you change an
+effect yourself, NEVER) and CHANGE TEMPO.</p>
+
+<h2>Gestures</h2>
+<ul>
+<li><strong>Drag</strong> anywhere along a slider's row: the value follows the finger. A tap sets the value under
+it.</li>
+<li><strong>Fine:</strong> keep a second finger down, or move the finger away from the row: the value moves at an
+eighth of the speed.</li>
+<li><strong>Double tap</strong> a slider for its default value.</li>
+<li><strong>Hold</strong> a slider to link it to a movement source.</li>
+<li><strong>The map:</strong> drag a dot to move its lane; a tap selects the lane.</li>
+<li><strong>Lists</strong> scroll with a swipe and stop on whole rows.</li>
+</ul>
+
+<h2>MIDI</h2>
+<p>Each lane listens on its own MIDI channel (lane 1 on channel 1, and so on). A note sets the size or the pitch of
+that lane's events, each sound in its own way. SETTINGS > MIDI IN sets the selected lane's channel, the effects'
+channel and whether the keys play the selected lane. SCALE sets a scale, a root and a transpose for the keys.</p>
+<p>The app listens to every MIDI source the device offers: a USB keyboard, a Bluetooth MIDI device once another app has paired it (Textura has no pairing page of its own), and
+other apps, which can play Textura through its own MIDI input, named Textura.</p>
+
+<h2>In a music app (Audio Unit)</h2>
+<p>Textura is an Audio Unit instrument, listed as "Leo Mirabal: Textura". In GarageBand: in the Sound browser swipe to
+External, tap Audio Unit Extensions, then Textura. In other hosts: add an Audio Unit instrument on a track. Its window is
+the app's. The factory presets are in the host's preset menu; the host saves Textura's state with its project, and its
+tempo leads. Each instance has up to 16 lanes.</p>
+
+<h2>Settings</h2>
+<ul>
+<li><strong>MIDI IN, SCALE:</strong> as above.</li>
+<li><strong>TIMING:</strong> TEMPO (a host's tempo leads), GROOVE, its AMOUNT and SHIFT.</li>
+<li><strong>LOADING:</strong> EFFECTS ON LOAD, CHANGE TEMPO, LANES IN USE.</li>
+<li><strong>LAYOUT:</strong> the layout, the place view, OUTPUT (headphones or speakers).</li>
+<li><strong>AUDIO</strong> (the app): MIX WITH OTHER APPS, PLAY IN BACKGROUND, the BUFFER. A larger buffer helps
+when the sound crackles.</li>
+<li><strong>COLOURS:</strong> each source's colour.</li>
+</ul>
+
+<h2>Help in the app</h2>
+<p>HELP holds a short tour, this manual's address, the gestures, and ABOUT with the notices of the parts Textura is
+built with.</p>
+
+<p>Questions: <a href="https://github.com/leonardoMirabal/leo-ios-apps/issues/new?template=textura.yml">open an issue</a>.</p>
+
+<footer>© 2026 Leonardo Mirabal</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,56 @@
+name: Textura
+description: A question, a problem or an idea about Textura for iPad and iPhone
+title: "Textura: "
+labels: ["textura"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for writing. What you write here is public: please leave out personal details.
+  - type: input
+    id: device
+    attributes:
+      label: Device
+      description: For example iPad Pro 11-inch (M4), iPhone 15.
+    validations:
+      required: true
+  - type: input
+    id: ios
+    attributes:
+      label: iOS / iPadOS version
+      description: Settings > General > About.
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where you play Textura
+      options:
+        - The Textura app on its own
+        - As an Audio Unit (AUv3) inside a host app
+    validations:
+      required: true
+  - type: input
+    id: host
+    attributes:
+      label: Host app and its version
+      description: Only when you use Textura as an Audio Unit.
+  - type: input
+    id: version
+    attributes:
+      label: Textura version
+      description: HELP shows it; or the App Store page.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, or your question
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to see it
+      description: What you did, one step a line, and what you expected instead.
+      placeholder: |
+        1. Load preset ...
+        2. ...

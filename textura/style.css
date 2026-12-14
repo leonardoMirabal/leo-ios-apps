@@ -1,0 +1,23 @@
+/* Textura's support pages: the app's look (dark panel, light text, one red), plain and small. */
+:root { --fg: #ecebe8; --muted: #9a9894; --bg: #111111; --card: #1a1a1a; --line: #2e2e2e; --red: #e8453c;
+        color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 0 16px; background: var(--bg); color: var(--fg);
+       font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; }
+main { max-width: 680px; margin: 0 auto; padding: 48px 0 64px; }
+.mark { font-size: 1.9rem; font-weight: 500; letter-spacing: 0.32em; margin: 0 0 6px; }
+.mark span { color: var(--red); }
+h1 { font-size: 1.9rem; letter-spacing: 0.02em; margin: 0 0 6px; font-weight: 500; }
+h2 { font-size: 0.8rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin: 36px 0 10px;
+     font-weight: 600; }
+.sub { color: var(--muted); margin: 0 0 28px; }
+.card { background: var(--card); border: 1px solid var(--line); border-left: 2px solid var(--red); border-radius: 8px;
+        padding: 6px 20px; }
+nav { display: flex; gap: 22px; flex-wrap: wrap; margin-bottom: 36px; font-size: 0.8rem; letter-spacing: 0.14em;
+      text-transform: uppercase; }
+nav a { text-decoration: none; color: var(--muted); }
+nav a[aria-current] { color: var(--fg); border-bottom: 2px solid var(--red); padding-bottom: 4px; }
+a { color: inherit; text-decoration-color: var(--red); text-underline-offset: 3px; }
+ul { padding-left: 20px; }
+strong { font-weight: 600; }
+footer { color: var(--muted); font-size: 0.85rem; margin-top: 56px; }
