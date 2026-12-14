@@ -1,0 +1,24 @@
+name: Frodhes
+description: A question, problem or idea about Frodhes for iPhone and iPad
+title: "Frodhes: "
+labels: ["frodhes"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, or what would you like?
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and iOS version
+      placeholder: e.g. iPad Air (5th generation), iOS 18.6
+  - type: dropdown
+    id: how
+    attributes:
+      label: How do you play it?
+      options:
+        - The app on its own
+        - As an Audio Unit inside another app
+        - Both
