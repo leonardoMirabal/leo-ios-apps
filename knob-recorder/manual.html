@@ -10,7 +10,8 @@
 <main>
 <nav><a href="./">Support</a><a href="manual.html" aria-current="page">Manual</a><a href="privacy.html">Privacy</a></nav>
 <p class="mark">Knob <span>Recorder</span></p>
-<p class="sub">The user manual: the Audio Unit on iPad and iPhone (in AUM), and the desktop plugin.</p>
+<p class="sub">The user manual: the Audio Unit on iPad and iPhone (in AUM), on the Mac (in Ableton Live), and the
+desktop plugin.</p>
 
 <ol class="toc">
 <li><a href="#what">What it does</a></li>
@@ -25,7 +26,7 @@
 <li><a href="#params">Parameters for hosts</a></li>
 <li><a href="#state">What is saved</a></li>
 <li><a href="#desktop">Desktop: VST3, AU and CLAP</a></li>
-<li><a href="#hosts">Other hosts on iOS</a></li>
+<li><a href="#hosts">Ableton Live on the Mac</a></li>
 <li><a href="#tips">Tips and troubleshooting</a></li>
 <li><a href="#support">Support</a></li>
 </ol>
@@ -38,6 +39,9 @@ automation. When the recording ends, the lane plays the move again and again on 
 number.</p>
 <p>You get from 1 to 16 tracks (lanes). Each one records up to 5 minutes. A lane can also run an LFO instead of a
 recording. Knob Recorder makes no sound of its own: route its MIDI output to an instrument or an effect.</p>
+<p>It comes as one plugin, "Knob Recorder", in two forms: a MIDI processor (AUM's MIDI slots) and an instrument (for
+hosts that load only instruments on a MIDI track, such as Ableton Live). The instrument has a stereo audio output:
+each lane can send its move as MIDI, as CV on that output, or both (lane settings, SEND AS).</p>
 </div>
 
 <h2 id="quick">2. Quick start in AUM</h2>
@@ -73,6 +77,8 @@ host's tempo and bars (see <a href="#record">Recording and looping</a>).</li>
 in time with the song.</li>
 <li><strong>STOP ALL</strong>: every playing lane stops. The recordings stay.</li>
 <li><strong>The gear</strong>: the settings (see <a href="#settings">Settings</a>).</li>
+<li><strong>MIDI OUT · Knob Recorder 2</strong> (on the Mac): the plugin's own MIDI port. In Ableton Live, set a MIDI
+track's MIDI From to this name to record or play the lanes' CCs. Each instance has its own number.</li>
 </ul>
 <p>PLAY ALL and STOP ALL act on the lanes you see (the lane count below).</p>
 
@@ -214,21 +220,34 @@ LFO's range; SPEED and loop trim do not apply.</p>
 
 <h2 id="lane-settings">7. Lane settings</h2>
 <figure><img src="img/lane-settings.png" width="1000" height="627" alt="The lane settings popover: MODE RECORD or LFO, NAME, MIDI CHANNEL, CC NUMBER, KNOB IN PLAYBACK, COLOUR and the AUM mapping hint."><figcaption>Lane settings, on iOS.</figcaption></figure>
-<p>Tap the sliders icon (in the lane's row or in the header) to open them. Tap DONE or anywhere outside to close.</p>
+<p>Tap the sliders icon (in the lane's row or in the header) to open them. Tap DONE or anywhere outside to close. The
+popover is in titled sections:</p>
 <ul>
-<li><strong>MODE</strong>: RECORD or LFO.</li>
+<li><strong>MODE</strong>: RECORD or LFO, at the top.</li>
 <li><strong>NAME</strong>: tap it to type a name with the keyboard (up to 31 bytes, fewer letters with accents or
 emoji). Return or a tap elsewhere keeps it. An empty name shows "Lane 1", "Lane 2" and so on.</li>
-<li><strong>MIDI CHANNEL</strong> (1 to 16) and <strong>CC NUMBER</strong> (0 to 127): where the lane sends. Use ‹ and
-›, hold to repeat, or drag up and down on the value. Tap the value to type it on the number pad, then OK. Double tap
-the value to reset it.</li>
 <li><strong>KNOB IN PLAYBACK</strong>: Speed, Min, Max or Off (see <a href="#playback">Playback control</a>). Tap the
 word to step through them. Not shown in LFO mode.</li>
+<li><strong>OUTPUT</strong>, where the recorded knob goes:
+<ul>
+<li><strong>SEND AS</strong> (the instrument only): MIDI (default), CV or MIDI + CV.</li>
+<li><strong>CV SIDE</strong> (only while the lane sends CV): LEFT, RIGHT or NONE, the side of the audio output the
+lane's CV goes to.</li>
+<li><strong>MIDI CHANNEL</strong> (1 to 16) and <strong>CC NUMBER</strong> (0 to 127): where the lane sends. Use ‹ and
+›, hold to repeat, or drag up and down on the value. Tap the value to type it on the number pad, then OK; on the Mac
+the keyboard types into the pad too (digits, Delete, Return = OK, Escape = cancel). Double tap the value to reset
+it.</li>
+</ul></li>
+<li><strong>YOUR CONTROLLER</strong> (Mac and desktop): the MIDI from your controller that turns this lane's knob and
+presses its button: <strong>CONTROLLER KNOB</strong> and <strong>CONTROLLER BUTTON</strong>, each with LEARN (see
+<a href="#desktop">Desktop</a>). When a controller input is the lane's own output (the same channel and CC), the
+section warns "same as output: may loop": pick another output channel or CC.</li>
+<li><strong>LFO</strong> (LFO mode): SHAPE, RATE, WIDTH and PHASE (see <a href="#lfo">LFO mode</a>).</li>
 <li><strong>COLOUR</strong>: thirteen colours. The lane's colour is used for its knob arc, its curves and its square
 in the collapsed list.</li>
-<li><strong>LFO mode</strong> adds SHAPE, RATE, WIDTH and PHASE (see <a href="#lfo">LFO mode</a>).</li>
 </ul>
-<p>On iOS the bottom of the popover reminds you how to map this lane in AUM: "MIDI Control → T1 Knob, T1 Button".</p>
+<p>On iOS there is no YOUR CONTROLLER section: the bottom of the popover reminds you how to map this lane in AUM:
+"MIDI Control → T1 Knob, T1 Button".</p>
 
 <h2 id="settings">8. Settings (the gear)</h2>
 <ul>
@@ -240,7 +259,9 @@ or a fixed 2/4, 3/4, 4/4, 5/4, 6/4, 7/4, 3/8, 5/8, 6/8, 7/8, 9/8 or 12/8.</li>
 <li><strong>Reset on transport start</strong>: On (default) or Off. In SYNC, every playing loop and running LFO starts
 again from its beginning when the host's transport starts.</li>
 </ul>
-<p>On desktop the settings also hold LEARN ANY CONTROL… (see <a href="#desktop">Desktop</a>).</p>
+<p>In the instrument the settings also hold <strong>CV RANGE</strong>: UNIPOLAR (0 to 1) or BIPOLAR (−1 to 1) for
+the CV on the audio output. On the Mac and desktop they also hold LEARN ANY CONTROL… (see
+<a href="#desktop">Desktop</a>).</p>
 
 <h2 id="midi">9. MIDI output</h2>
 <ul>
@@ -250,8 +271,14 @@ on CC 36.</li>
 <li>A value is sent only when it changes, up to 100 times a second.</li>
 <li>CC numbers 0 to 31 always send fine 14-bit values: the CC itself plus its pair 32 higher (CC 1 and CC 33, for
 example). CC 32 to 127 send ordinary 7-bit values.</li>
-<li>MIDI coming in passes through unchanged, in order. On desktop, a control you have mapped with LEARN is used by
-Knob Recorder and not passed on.</li>
+<li>MIDI coming in passes through unchanged, in order. On the Mac and desktop, a control you have mapped with LEARN is
+used by Knob Recorder and not passed on.</li>
+<li>On the Mac the lanes' CCs also go out of the plugin's own MIDI port ("Knob Recorder", "Knob Recorder 2", …, named
+in the top bar). If that port comes back into the same plugin (a track listening to it, or to all inputs), Knob
+Recorder ignores its own CCs, so a lane never drives itself.</li>
+<li>CV (the instrument): a lane set to CV or MIDI + CV puts its value on the audio output's left or right side
+(CV SIDE), unipolar or bipolar (CV RANGE). A lane set to CV only sends no MIDI. The output is silent while no lane
+sends CV.</li>
 </ul>
 
 <h2 id="params">10. Parameters for hosts</h2>
@@ -262,6 +289,7 @@ shown, because iOS hosts keep the list fixed. Lane parameters start with the lan
 <tr><td>Tn Knob</td><td>The lane's knob: what is recorded; in playback it drives KNOB IN PLAYBACK; in LFO mode the rate.</td></tr>
 <tr><td>Tn Button</td><td>The transport: press to record, loop, stop, play; hold 0.8 s to clear. Needs press and release.</td></tr>
 <tr><td>Tn Speed, Tn Min, Tn Max</td><td>The SPEED, MIN and MAX knobs.</td></tr>
+<tr><td>Tn Output</td><td>The instrument: SEND AS (MIDI, CV, MIDI + CV).</td></tr>
 <tr><td>Tn Out Ch, Tn Out CC</td><td>MIDI CHANNEL and CC NUMBER.</td></tr>
 <tr><td>Tn Knob In Playback</td><td>Speed, Min, Max or Off.</td></tr>
 <tr><td>Tn Loop Start, Tn Loop End</td><td>The START and END trim lines.</td></tr>
@@ -273,48 +301,59 @@ shown, because iOS hosts keep the list fixed. Lane parameters start with the lan
 <tr><td>Tracks</td><td>How many lanes are shown, 1 to 16.</td></tr>
 <tr><td>Sync</td><td>FREE or SYNC.</td></tr>
 <tr><td>All Play, All Stop</td><td>PLAY ALL and STOP ALL.</td></tr>
+<tr><td>CV Left, CV Right, CV Range</td><td>The instrument: the lane on each side of the audio output, and CV RANGE.</td></tr>
 <tr><td>Time Signature, Sync Grid, Fixed Length, Late Window, Reset On Start</td><td>The settings under the gear.</td></tr>
 </table></div>
-<p>The lane colour and name are not host parameters; they are saved with the session.</p>
+<p>The lane colour and name are not host parameters; they are saved with the session. The instrument lists a shorter
+set (per lane Knob, Button, Speed, Min, Max and Output; the globals above but the settings under the gear), at most
+128, so hosts that show only the first 128 parameters show them all.</p>
 
 <h2 id="state">11. What is saved</h2>
 <p>The host saves Knob Recorder with its session or project: every lane's recording, its name, its colour, all
 settings and parameter values, and on desktop your LEARN mappings. Save the session in your host to keep them. An LFO
 lane comes back stopped. Whether the lane list is collapsed is a preference of your device, not of the session.</p>
 
-<h2 id="desktop">12. Desktop: VST3, AU and CLAP</h2>
-<p>On macOS, Knob Recorder is a VST3, AU and CLAP MIDI plugin. The screen and everything above work the same, with a
-mouse: drag knobs up and down, hold Shift for fine steps, double click to reset. The window can be resized. Unlike on
-iOS, desktop has its own MIDI mapping:</p>
+<h2 id="desktop">12. Mac and desktop: LEARN</h2>
+<p>On the Mac (the App Store plugin, and the desktop VST3, AU and CLAP), the screen and everything above work the
+same, with a mouse: drag knobs up and down, hold Shift for fine steps, double click to reset. The window can be
+resized, and the keyboard types into the number pad. Unlike on iOS, the Mac has its own MIDI mapping:</p>
 <ul>
 <li><strong>A row's LEARN</strong> (or MAP in the LANES header) maps a lane in two steps: "Turn your knob", then
-"Press your button". The first knob you turn becomes the lane's KNOB, the first button you press its BUTTON. Tap a
+"Press your button". The first knob you turn becomes the lane's CONTROLLER KNOB, the first button you press its
+CONTROLLER BUTTON. Tap a
 waiting card to skip it; CANCEL always works.</li>
-<li><strong>Lane settings</strong> also show KNOB and BUTTON rows: the MIDI channel and CC (tap CC to switch to a
-NOTE) of the control that drives them, "—" when nothing is mapped, LEARN to learn it, and MAP LANE for both steps.
+<li><strong>Lane settings, YOUR CONTROLLER</strong>: the CONTROLLER KNOB and CONTROLLER BUTTON rows show the MIDI
+channel and CC (tap CC to switch to a NOTE) of the control that drives them, "—" when nothing is mapped, LEARN to
+learn it, and MAP LANE for both steps.
 A long press on LEARN removes that mapping.</li>
 <li><strong>Gear &gt; LEARN ANY CONTROL…</strong> maps any other control: FREE | SYNC, PLAY ALL, the SPEED, MIN and MAX
 knobs, and so on. Click a control, then move or press the control on your MIDI device. Mapped controls show a tag
 such as "CC 71 ×"; click the × (or right click the control) to remove it, or use CLEAR ONE. DONE or Escape ends
 it.</li>
 </ul>
-<p>A CC drives a knob directly; a note presses a button (or sets a knob by its velocity). For a BUTTON, a CC of 64 or
+<p>A CC drives a knob directly; a note presses a button (or sets a knob by its velocity). For a button, a CC of 64 or
 more is pressed and below 64 released; a note-on presses and its note-off releases. One control drives one parameter,
 up to 256 mappings. The mappings are saved with the plugin's state. The host's own automation and MIDI mapping of the
 <a href="#params">parameters</a> work too.</p>
 
-<h2 id="hosts">13. Other hosts on iOS</h2>
-<p>On iOS, Knob Recorder is an Audio Unit (AUv3) MIDI effect, listed as "Leo Mirabal: Knob Recorder". The Knob Recorder
-app on your home screen only shows information: the plugin runs inside a host. It has no LEARN of its own on iOS: map
-the parameters in your host.</p>
-<p><strong>Logic Pro for iPad:</strong> on a Software Instrument track, open the Plug-ins, tap the MIDI FX slot and
-choose Audio Units, Leo Mirabal, Knob Recorder. Its output goes to the track's instrument; set MIDI CHANNEL to the
-channel the instrument listens on.</p>
-<p>GarageBand does not load Audio Unit MIDI effects.</p>
+<h2 id="hosts">13. Ableton Live on the Mac</h2>
+<ol>
+<li>In Live, open Settings &gt; Plug-Ins and turn on "Use Audio Units v3". Open the Knob Recorder app once so macOS
+registers the plugin, then restart Live if it was open.</li>
+<li>On a MIDI track, load Plug-Ins &gt; Audio Units &gt; Leo Mirabal &gt; Knob Recorder. Live loads it as an
+instrument; its window opens. The top bar names its MIDI port, for example "MIDI OUT · Knob Recorder".</li>
+<li>On another MIDI track with a synth, set MIDI From to that port ("Knob Recorder") and Monitor to In. Set the lane's
+MIDI CHANNEL and CC NUMBER to what the synth listens to.</li>
+<li>To play Knob Recorder from a controller, route your controller to the Knob Recorder track and use LEARN in the
+lane settings (YOUR CONTROLLER).</li>
+<li>For CV: set a lane's SEND AS to CV or MIDI + CV and pick its CV SIDE; the Knob Recorder track's audio output then
+carries the CV (route it to a DC-coupled audio interface output).</li>
+</ol>
 
 <h2 id="tips">14. Tips and troubleshooting</h2>
 <p><strong>Nothing is heard.</strong> Knob Recorder sends MIDI CC, no sound. Route its MIDI output to an instrument in
-your host, check the lane's MIDI CHANNEL and CC NUMBER match what the instrument listens to, and play a note.</p>
+your host (in Ableton Live: another track's MIDI From = Knob Recorder's port), check the lane's MIDI CHANNEL and CC
+NUMBER match what the instrument listens to, and play a note.</p>
 <p><strong>The button records, then clears, or acts twice.</strong> "Tn Button" needs a press and a release, like a
 momentary button. Map it as momentary, not as a toggle. A button that only sends presses never releases, and a held
 button clears after 0.8 seconds.</p>

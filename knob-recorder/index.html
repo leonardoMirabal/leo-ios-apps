@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Knob Recorder: support</title>
-<meta name="description" content="Knob Recorder records knob moves and plays them back as MIDI CC: an Audio Unit MIDI effect for iPad and iPhone.">
+<meta name="description" content="Knob Recorder records knob moves and plays them back as MIDI CC or CV: an Audio Unit plug-in for iPad, iPhone and Mac.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -24,40 +24,43 @@
 <p>Knob Recorder records the moves you make on a knob and plays them back, looped, as MIDI CC. Turn its on-screen
 knob or a knob on your MIDI controller while it records; it keeps every sweep and sends it out on the channel and CC
 you choose. 1 to 16 tracks, free or bar-synced recording like a looper, speed, range and loop trim for each track,
-an LFO mode, and one knob and one button per track from your controller. It is an Audio Unit (AUv3) MIDI effect for
-iPad and iPhone.</p>
+an LFO mode, and one knob and one button per track from your controller. Each track can also send its move as CV on
+the audio output. It is an Audio Unit (AUv3) plug-in for iPad, iPhone and Mac: a MIDI processor and an
+instrument, both named Knob Recorder.</p>
 </div>
 
 <div class="card">
 <h2 style="border:0;padding-top:0;margin-top:14px">Contact</h2>
 <p>Questions, problems or ideas:
 <a href="https://github.com/leonardoMirabal/leo-ios-apps/issues/new?template=knob-recorder.yml">open an issue</a>
-(a free GitHub account is needed; what you write there is public). Please say which device and iOS version you use,
-and which host app (and its version) you load Knob Recorder in.</p>
+(a free GitHub account is needed; what you write there is public). Please say which device and iOS or macOS version you
+use, and which host app (and its version) you load Knob Recorder in.</p>
 </div>
 
 <h2>Common questions</h2>
-<p><strong>I opened the app and it only shows information.</strong> That is expected. Knob Recorder is an Audio Unit
-MIDI effect: it runs inside a host app, and the app you installed is its home on your device. Open a host and load
-"Leo Mirabal: Knob Recorder" as a MIDI effect (the manual shows how <a href="manual.html#quick">in AUM</a> and
-<a href="manual.html#hosts">in Logic Pro for iPad</a>).</p>
-<p><strong>Which hosts work?</strong> Hosts that load Audio Unit MIDI effects (MIDI processors), such as AUM and Logic
-Pro for iPad. GarageBand does not load Audio Unit MIDI effects.</p>
+<p><strong>I opened the app and it only shows a short note.</strong> That is expected. Knob Recorder is an Audio Unit
+plug-in: it runs inside a host app, and the app you installed is its home on your device. Open a host and load
+"Leo Mirabal: Knob Recorder" (the manual shows how <a href="manual.html#quick">in AUM</a> and
+<a href="manual.html#hosts">in Ableton Live</a>).</p>
+<p><strong>Which hosts work?</strong> Hosts that load Audio Unit v3 plug-ins: as a MIDI processor (AUM) or as an
+instrument (AUM, Ableton Live on the Mac).</p>
 <p><strong>I hear nothing.</strong> Knob Recorder makes no sound: it sends MIDI CC. Route its MIDI output to an
-instrument or effect in your host. Then open the lane's settings (the sliders icon) and set MIDI CHANNEL and CC
+instrument or effect in your host. In Ableton Live, set another MIDI track's MIDI From to Knob Recorder's own port
+(its name is in Knob Recorder's top bar, for example "Knob Recorder 2") and Monitor to In. Then open the lane's settings (the sliders icon) and set MIDI CHANNEL and CC
 NUMBER to a channel and controller that the receiving plugin listens to (CC 1, the modulation wheel, is a common
 one).</p>
 <p><strong>The loop drifts from the song.</strong> Turn SYNC on: recordings then start and end on bar lines of the
 host's transport and stay locked to it, also after you jump or loop in the song.</p>
 <p><strong>Can I control it from a MIDI controller?</strong> Yes. Every control is an Audio Unit parameter. In AUM,
 open Knob Recorder's slot menu and choose MIDI Control. For each lane, map a knob to "T1 Knob" and a momentary button
-to "T1 Button" (press to record, again to loop, again to stop; hold to clear). Other hosts offer the same through
-their own parameter mapping or automation.</p>
+to "T1 Button" (press to record, again to loop, again to stop; hold to clear). On the Mac, use LEARN in a lane's
+settings under YOUR CONTROLLER (CONTROLLER KNOB, CONTROLLER BUTTON). If a lane warns "same as output: may loop", pick
+another channel or CC for its output.</p>
 <p><strong>Where are my recordings saved?</strong> In your host's project or session, with the rest of the plugin's
 state. Save the session to keep them.</p>
 
-<footer>© 2026 Leonardo Mirabal · AUM is a product of Kymatica; Logic Pro and GarageBand are Apple's. Knob Recorder is
-not affiliated with them.</footer>
+<footer>© 2026 Leonardo Mirabal · AUM is a product of Kymatica; Ableton Live is Ableton's. Knob Recorder is not
+affiliated with them.</footer>
 </main>
 </body>
 </html>
