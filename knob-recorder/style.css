@@ -1,0 +1,56 @@
+/* Knob Recorder's support pages: the plugin's flat look (docs/SPEC.md 9): a solid panel, hairline dividers (ink at
+   12%), no gradients, shadows or bevels. Panel and accent are the Tangerine theme; the state colours are the plugin's.
+   Manual screenshots (img/) are real renders from tools/ui_preview.sh, downscaled.
+   Fonts: Barlow and JetBrains Mono when the reader has them, else the system's; nothing is loaded from elsewhere. */
+:root {
+    --panel: hsl(28, 14%, 17%);
+    --panel-2: hsl(28, 14%, 21%);
+    --ink: #eef0f2;
+    --muted: color-mix(in srgb, #eef0f2 62%, hsl(28, 14%, 17%));
+    --line: rgba(238, 240, 242, 0.12);
+    --accent: hsl(28, 85%, 57%);
+    --play: #6fd49a;
+    --stored: #f0bd5c;
+    --rec: #ff6650;
+    --empty: color-mix(in srgb, #eef0f2 50%, hsl(28, 14%, 17%));
+    color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 0 16px; background: var(--panel); color: var(--ink);
+       font: 500 16px/1.6 "Barlow", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; }
+main { max-width: 700px; margin: 0 auto; padding: 48px 0 64px; }
+.mark { font-size: 1.9rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; margin: 0 0 6px; }
+.mark span { color: var(--accent); }
+h1 { font-size: 1.9rem; font-weight: 600; letter-spacing: 0.04em; margin: 0 0 6px; }
+h2 { font-size: 0.8rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin: 40px 0 10px;
+     font-weight: 600; padding-top: 14px; border-top: 1px solid var(--line); }
+.sub { color: var(--muted); margin: 0 0 28px; }
+.card { background: var(--panel-2); border: 1px solid var(--line); border-left: 2px solid var(--accent);
+        border-radius: 8px; padding: 6px 20px; }
+nav { display: flex; gap: 22px; flex-wrap: wrap; margin-bottom: 36px; font-size: 0.8rem; letter-spacing: 0.14em;
+      text-transform: uppercase; font-weight: 600; }
+nav a { text-decoration: none; color: var(--muted); }
+nav a[aria-current] { color: var(--ink); border-bottom: 2px solid var(--accent); padding-bottom: 4px; }
+a { color: inherit; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+ul, ol { padding-left: 22px; }
+li { margin: 4px 0; }
+strong { font-weight: 600; }
+code, .num { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 500;
+             font-size: 0.9em; }
+.hero { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin: 8px 0 28px; }
+.hero svg { flex: 0 0 auto; width: 132px; max-width: 100%; height: auto; }
+.hero p { flex: 1 1 260px; margin: 0; }
+.states { display: flex; flex-wrap: wrap; gap: 8px 18px; padding: 0; list-style: none; }
+.states li::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%;
+                     margin-right: 8px; background: var(--c); }
+table { border-collapse: collapse; width: 100%; }
+.table { overflow-x: auto; }
+th, td { text-align: left; padding: 6px 10px 6px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+footer { color: var(--muted); font-size: 0.85rem; margin-top: 56px; padding-top: 14px; border-top: 1px solid var(--line); }
+h3 { font-size: 1rem; font-weight: 600; margin: 24px 0 6px; }
+.toc { columns: 2 220px; column-gap: 28px; margin: 0 0 8px; }
+.toc li { break-inside: avoid; }
+figure { margin: 18px 0 22px; }
+figure img { display: block; width: 100%; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; }
+figcaption { color: var(--muted); font-size: 0.85rem; margin-top: 6px; }

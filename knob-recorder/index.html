@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knob Recorder: support</title>
+<meta name="description" content="Knob Recorder records knob moves and plays them back as MIDI CC: an Audio Unit MIDI effect for iPad and iPhone.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<nav><a href="./" aria-current="page">Support</a><a href="manual.html">Manual</a><a href="privacy.html">Privacy</a></nav>
+<p class="mark">Knob <span>Recorder</span></p>
+
+<div class="hero">
+<svg viewBox="0 0 120 120" role="img" aria-label="A Knob Recorder knob playing a loop">
+<circle cx="60" cy="60" r="54" fill="none" stroke="rgba(238,240,242,0.12)" stroke-width="2"/>
+<path d="M 60 6 A 54 54 0 0 1 113.4 68.4" fill="none" stroke="#eef0f2" stroke-width="2" stroke-linecap="round"/>
+<path d="M 31.7 88.3 A 40 40 0 1 1 95.2 76.6" fill="none" stroke="#6fd49a" stroke-width="6" stroke-linecap="round"/>
+<circle cx="60" cy="60" r="32" fill="hsl(28, 85%, 57%)"/>
+<line x1="60" y1="60" x2="82" y2="44" stroke="hsl(28, 14%, 17%)" stroke-width="5" stroke-linecap="round"/>
+<text x="60" y="112" text-anchor="middle" fill="#eef0f2" font-family="JetBrains Mono, Menlo, monospace" font-size="11">96</text>
+</svg>
+<p>Knob Recorder records the moves you make on a knob and plays them back, looped, as MIDI CC. Turn its on-screen
+knob or a knob on your MIDI controller while it records; it keeps every sweep and sends it out on the channel and CC
+you choose. 1 to 16 tracks, free or bar-synced recording like a looper, speed, range and loop trim for each track,
+an LFO mode, and one knob and one button per track from your controller. It is an Audio Unit (AUv3) MIDI effect for
+iPad and iPhone.</p>
+</div>
+
+<div class="card">
+<h2 style="border:0;padding-top:0;margin-top:14px">Contact</h2>
+<p>Questions, problems or ideas:
+<a href="https://github.com/leonardoMirabal/leo-ios-apps/issues/new?template=knob-recorder.yml">open an issue</a>
+(a free GitHub account is needed; what you write there is public). Please say which device and iOS version you use,
+and which host app (and its version) you load Knob Recorder in.</p>
+</div>
+
+<h2>Common questions</h2>
+<p><strong>I opened the app and it only shows information.</strong> That is expected. Knob Recorder is an Audio Unit
+MIDI effect: it runs inside a host app, and the app you installed is its home on your device. Open a host and load
+"Leo Mirabal: Knob Recorder" as a MIDI effect (the manual shows how <a href="manual.html#quick">in AUM</a> and
+<a href="manual.html#hosts">in Logic Pro for iPad</a>).</p>
+<p><strong>Which hosts work?</strong> Hosts that load Audio Unit MIDI effects (MIDI processors), such as AUM and Logic
+Pro for iPad. GarageBand does not load Audio Unit MIDI effects.</p>
+<p><strong>I hear nothing.</strong> Knob Recorder makes no sound: it sends MIDI CC. Route its MIDI output to an
+instrument or effect in your host. Then open the lane's settings (the sliders icon) and set MIDI CHANNEL and CC
+NUMBER to a channel and controller that the receiving plugin listens to (CC 1, the modulation wheel, is a common
+one).</p>
+<p><strong>The loop drifts from the song.</strong> Turn SYNC on: recordings then start and end on bar lines of the
+host's transport and stay locked to it, also after you jump or loop in the song.</p>
+<p><strong>Can I control it from a MIDI controller?</strong> Yes. Every control is an Audio Unit parameter. In AUM,
+open Knob Recorder's slot menu and choose MIDI Control. For each lane, map a knob to "T1 Knob" and a momentary button
+to "T1 Button" (press to record, again to loop, again to stop; hold to clear). Other hosts offer the same through
+their own parameter mapping or automation.</p>
+<p><strong>Where are my recordings saved?</strong> In your host's project or session, with the rest of the plugin's
+state. Save the session to keep them.</p>
+
+<footer>© 2026 Leonardo Mirabal · AUM is a product of Kymatica; Logic Pro and GarageBand are Apple's. Knob Recorder is
+not affiliated with them.</footer>
+</main>
+</body>
+</html>

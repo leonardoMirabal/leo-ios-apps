@@ -1,0 +1,49 @@
+name: Knob Recorder
+description: A question, a problem or an idea about Knob Recorder for iPad and iPhone
+title: "Knob Recorder: "
+labels: ["knob-recorder"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for writing. What you write here is public: please leave out personal details.
+  - type: input
+    id: device
+    attributes:
+      label: Device
+      description: For example iPad Pro 11-inch (M4), iPhone 15, a Mac with Apple silicon.
+    validations:
+      required: true
+  - type: input
+    id: ios
+    attributes:
+      label: iOS / iPadOS / macOS version
+      description: Settings > General > About.
+    validations:
+      required: true
+  - type: input
+    id: host
+    attributes:
+      label: Host app and its version
+      description: For example AUM 1.4, Logic Pro for iPad 2.1.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Knob Recorder version
+      description: The App Store page shows it.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, or your question
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to see it
+      description: What you did, one step a line, and what you expected instead.
+      placeholder: |
+        1. Record a knob move on lane 1 ...
+        2. ...

@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knob Recorder: manual</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<nav><a href="./">Support</a><a href="manual.html" aria-current="page">Manual</a><a href="privacy.html">Privacy</a></nav>
+<p class="mark">Knob <span>Recorder</span></p>
+<p class="sub">The user manual: the Audio Unit on iPad and iPhone (in AUM), and the desktop plugin.</p>
+
+<ol class="toc">
+<li><a href="#what">What it does</a></li>
+<li><a href="#quick">Quick start in AUM</a></li>
+<li><a href="#screen">The screen</a></li>
+<li><a href="#record">Recording and looping</a></li>
+<li><a href="#playback">Playback control</a></li>
+<li><a href="#lfo">LFO mode</a></li>
+<li><a href="#lane-settings">Lane settings</a></li>
+<li><a href="#settings">Settings (the gear)</a></li>
+<li><a href="#midi">MIDI output</a></li>
+<li><a href="#params">Parameters for hosts</a></li>
+<li><a href="#state">What is saved</a></li>
+<li><a href="#desktop">Desktop: VST3, AU and CLAP</a></li>
+<li><a href="#hosts">Other hosts on iOS</a></li>
+<li><a href="#tips">Tips and troubleshooting</a></li>
+<li><a href="#support">Support</a></li>
+</ol>
+
+<h2 id="what">1. What it does</h2>
+<div class="card">
+<p>Knob Recorder records the movement of a knob and plays it back, looped, as MIDI CC. Each lane records one knob.
+Whatever moves that knob is recorded: your finger on the screen, a knob on your MIDI controller, or the host's
+automation. When the recording ends, the lane plays the move again and again on its own MIDI channel and CC
+number.</p>
+<p>You get from 1 to 16 tracks (lanes). Each one records up to 5 minutes. A lane can also run an LFO instead of a
+recording. Knob Recorder makes no sound of its own: route its MIDI output to an instrument or an effect.</p>
+</div>
+
+<h2 id="quick">2. Quick start in AUM</h2>
+<ol>
+<li><strong>Add it.</strong> In AUM, tap + to add a channel and choose MIDI. Tap the channel's empty slot and pick
+"Leo Mirabal: Knob Recorder" under MIDI Processors. Tap the slot again to open its window.</li>
+<li><strong>Route the MIDI.</strong> Open AUM's MIDI routing and connect Knob Recorder's output to the synth or effect
+you want to move.</li>
+<li><strong>Pick the target.</strong> Tap the sliders icon next to the lane's name. Set MIDI CHANNEL to the channel
+the synth listens on, and CC NUMBER to a controller it responds to (CC 1, the modulation wheel, is a safe start). Tap
+a number to type it. Tap DONE.</li>
+<li><strong>Map your controller.</strong> Open Knob Recorder's slot menu in AUM and choose MIDI Control. Map a knob on
+your controller to "T1 Knob" and a button to "T1 Button". The button must be momentary: it sends a press when you
+push it and a release when you let go. Lane 2 is "T2 Knob" and "T2 Button", and so on. The lane settings show the
+names for each lane.</li>
+<li><strong>Record.</strong> Tap FREE in the top bar for your first loop. Press the button (or the big round button on
+screen), turn the knob, then press the button again.</li>
+<li><strong>Listen.</strong> The lane plays your move back in a loop. Play a note on the synth to hear it. Press the
+button again to stop, again to play. Hold it for 0.8 seconds to clear the lane.</li>
+</ol>
+<p>Knob Recorder starts in SYNC. In SYNC, recording waits for the next bar of AUM's transport, so start AUM's
+transport first, or use FREE.</p>
+
+<h2 id="screen">3. The screen</h2>
+<figure><img src="img/main.png" width="1000" height="627" alt="Knob Recorder in AUM: the top bar, three lanes on the left, the selected lane with its big knob, round button, curve and the SPEED, MIN and MAX knobs on the right."><figcaption>The main view: lanes on the left, the selected lane on the right.</figcaption></figure>
+
+<h3>Top bar</h3>
+<ul>
+<li><strong>FREE | SYNC</strong>: the recording mode for all lanes. FREE runs on its own clock; SYNC follows the
+host's tempo and bars (see <a href="#record">Recording and looping</a>).</li>
+<li><strong>BPM</strong>: the host's tempo. It is a display: set the tempo in your host.</li>
+<li><strong>PLAY ALL</strong>: every stopped lane that has a recording (or an LFO) starts playing. In SYNC they start
+in time with the song.</li>
+<li><strong>STOP ALL</strong>: every playing lane stops. The recordings stay.</li>
+<li><strong>The gear</strong>: the settings (see <a href="#settings">Settings</a>).</li>
+</ul>
+<p>PLAY ALL and STOP ALL act on the lanes you see (the lane count below).</p>
+
+<h3>The lane list</h3>
+<p>The LANES header shows how many lanes are running ("2 OF 3 RUNNING"). Use − and + to show from 1 to 16 lanes.
+Lanes you hide keep their recordings and settings and come back as they were.</p>
+<p>Each row shows the lane's small knob (in the lane's colour), its number and name, its state word and a mini curve of
+the recording with a playhead. The state words are EMPTY, ARMED, RECORDING, STOPPED, PLAYING, and LFO for a lane in LFO
+mode. Tap a row to select the lane. The sliders icon on the row opens that lane's settings.</p>
+<p><strong>Collapse the list:</strong> tap the LANES title (with its small arrow). The list becomes a column of
+numbered squares, each filled with the lane's colour, and the selected lane gets more room. A recording lane's square
+blinks a cream ring. Tap a square to select that lane; tap the arrow button on top to expand the list again. Knob
+Recorder remembers this choice on your device.</p>
+
+<h3>The selected lane: header</h3>
+<p>The red line on top says the lane and its state, for example "LANE 1 · PLAYING · BAR 3 OF 4" in SYNC, or the length
+in seconds in FREE. Below it is the lane's name. Double tap the name to rename the lane. On the right:</p>
+<ul>
+<li><strong>Sliders icon</strong>: the lane settings.</li>
+<li><strong>■</strong>: stop. It works while the lane plays or records. A recording in progress ends and is kept,
+stopped.</li>
+<li><strong>✕</strong>: clear. It works when the lane has a recording, and empties the lane at once. It does not ask
+first.</li>
+</ul>
+
+<h3>The big knob</h3>
+<p>This is the lane's knob: what you record. Drag up or down to turn it (260 points for the whole range; on iPad, a
+second finger on the screen makes it finer). Double tap sets it to its default. The big number under it is the value
+being sent (0 to 127), and the line under that shows the lane's output, for example "out ch 2 · cc 20". The MIN and
+MAX marks on the arc show the playback range. The arc lights up briefly when your mapped controller moves the
+knob.</p>
+<p>While the lane plays, the knob controls the playback instead (see <a href="#playback">Playback control</a>).</p>
+
+<h3>The round button</h3>
+<p>The round button is the lane's transport. It does the same as your mapped "Tn Button":</p>
+<div class="table"><table>
+<tr><th>The lane is</th><th>A press</th></tr>
+<tr><td>EMPTY</td><td>starts recording (in SYNC: arms, then records from the next bar)</td></tr>
+<tr><td>ARMED</td><td>cancels the arm</td></tr>
+<tr><td>RECORDING</td><td>ends the recording and plays the loop</td></tr>
+<tr><td>PLAYING</td><td>stops (the recording stays)</td></tr>
+<tr><td>STOPPED</td><td>plays the loop again</td></tr>
+</table></div>
+<p><strong>Hold it for 0.8 seconds</strong> to clear the lane. The ring fills red and the caption says "CLEAR · keep
+holding". Let go before that and nothing is cleared. The press itself still does its step first, so a hold on a
+playing lane stops it and then clears it.</p>
+<p>The ring shows the state: solid red while recording, dashed red with beat dots while armed, and a cream ring that
+fills with the loop's position while playing. The caption under the button says the state and what the next press
+does ("press to stop"). While armed it counts down: "records in 3 beats".</p>
+
+<h3>The curve</h3>
+<p>The curve shows the lane's recording, with faint bar lines in SYNC and a playhead with a red dot. On an empty lane
+it says "PRESS THE BUTTON TO RECORD".</p>
+<p><strong>START and END lines:</strong> a lane with a recording shows two vertical lines with small tabs at the top.
+Drag them to play only part of the recording (see <a href="#playback">Loop trim</a>). The curve is dimmed outside the
+lines. Double tap a line to put it back at the start or the end.</p>
+
+<h3>SPEED, MIN and MAX</h3>
+<p>Three small knobs under the curve shape the playback. They are dimmed until the lane has a recording (or runs an
+LFO). Drag up or down to turn them; double tap resets them (SPEED to 1x, MIN to 0, MAX to 127).</p>
+<ul>
+<li><strong>SPEED</strong> plays the recording from 1/16x to 4x. In FREE it moves smoothly ("0.73x", "1.5x"). In SYNC
+it snaps to 1/16x, 1/8x, 1/4x, 1/2x, 1x, 2x and 4x, so the loop stays on the grid. A change takes effect at once.</li>
+<li><strong>MIN</strong> and <strong>MAX</strong> set the range the playback moves in (0 to 127). The recorded curve is
+scaled into that range. Set MIN above MAX to turn the move upside down.</li>
+</ul>
+<p>In LFO mode the SPEED knob is not shown; MIN and MAX work the same.</p>
+
+<h2 id="record">4. Recording and looping</h2>
+<h3>FREE</h3>
+<p>One press starts recording, one press ends it, each exactly when you press. The loop is as long as the time between
+the two presses and plays at once. A recording that reaches 5 minutes ends by itself and plays.</p>
+<p>Press again to stop, again to play. Hold the button for 0.8 seconds to clear.</p>
+
+<h3>SYNC</h3>
+<p>SYNC works like a looper on the host's transport: its tempo, its bars and its time signature.</p>
+<ul>
+<li><strong>Start:</strong> the first press arms the lane. Recording starts exactly on the next bar line (or beat, see
+Sync grid). With the host stopped, the lane stays armed and starts on the first line after you press play.</li>
+<li><strong>End:</strong> the end press does not stop at once. Recording goes on to the next bar line, stops exactly
+there, and the loop plays from that moment with no gap. A sync loop is always a whole number of bars (or
+beats).</li>
+<li><strong>Late window:</strong> a press just after a bar line counts as that line (off, 1/32, 1/16 or 1/8 note; 1/16
+by default). A late start is filled with the knob's value at the line; a late end trims the extra bit.</li>
+<li><strong>Fixed length:</strong> set to 1, 2, 4 or 8 bars, it is the maximum length. One press is enough: recording
+starts on the next bar and ends by itself that many bars later, and the loop plays. Press earlier to end it sooner, on
+the next bar line.</li>
+<li><strong>Time signature:</strong> bars follow the host's time signature (4/4 if the host sends none), or a fixed
+one you choose in the settings.</li>
+<li><strong>Staying in time:</strong> a sync loop follows the song position, counted from the bar where it was
+recorded. It stays in place when you jump, loop or change the tempo in the host. With the host stopped it keeps
+running from where it was.</li>
+<li><strong>Speed</strong> snaps to 1/16x, 1/8x, 1/4x, 1/2x, 1x, 2x or 4x.</li>
+</ul>
+
+<h2 id="playback">5. Playback control</h2>
+<h3>The knob while playing</h3>
+<p>While a lane plays, its knob (on screen or your mapped controller) no longer records. It controls the playback, as
+set in the lane settings' KNOB IN PLAYBACK:</p>
+<ul>
+<li><strong>Speed</strong> (default): the centre is 1x, left goes down to 1/16x, right up to 4x. A small tick at 12
+o'clock marks 1x.</li>
+<li><strong>Min</strong> or <strong>Max</strong>: the knob moves MIN or MAX.</li>
+<li><strong>Off</strong>: the knob does nothing while the lane plays.</li>
+</ul>
+<p>The control is relative: turning the knob moves the setting from where it is, by as much as you turn. Nothing
+jumps, wherever your controller's knob happens to be. While you turn, the big number is replaced by what you change,
+for example "SPEED 1.5x" or "MIN 34". When the lane stops, the knob is the knob again.</p>
+
+<h3>MIN and MAX apply to playback only</h3>
+<p>MIN and MAX shape only what plays: a playing loop or a running LFO. While a lane is empty, armed, recording or
+stopped, it sends the knob's raw value over the full range, and a recording always keeps the raw knob. The MIN and MAX
+marks on the big knob are bright while they apply and dim otherwise.</p>
+
+<h3>Loop trim</h3>
+<p>Drag the START and END lines on the curve to loop only a part of the recording. The recording itself is never cut,
+so you can widen the window again at any time. In FREE the lines move freely and show the time, for example "START
+0.84 s". In SYNC they snap to beats and show bar.beat, for example "START 1.2.1". Speed applies inside the window. A
+new recording starts with the whole take. Loop trim does not apply in LFO mode.</p>
+
+<h2 id="lfo">6. LFO mode</h2>
+<figure><img src="img/lfo-settings.png" width="1000" height="627" alt="The lane settings in LFO mode: the ten shapes, NAME, MIDI CHANNEL, CC NUMBER, RATE, WIDTH, PHASE and COLOUR."><figcaption>Lane settings in LFO mode.</figcaption></figure>
+<p>A lane can send an LFO instead of its recording. Open the lane settings and choose MODE: LFO. The recording is kept;
+switch back to RECORD to play it again.</p>
+<ul>
+<li><strong>SHAPE</strong>: ten shapes: sine, triangle, saw up, saw down, square, pulse, random step, random smooth,
+exponential rise and exponential fall.</li>
+<li><strong>RATE</strong>: in FREE, 0.01 to 20 Hz ("0.50 Hz"). In SYNC, a note value locked to the song: 1/32T,
+1/32, 1/16T, 1/16, 1/16D, 1/8T, 1/8, 1/8D, 1/4T, 1/4, 1/4D, 1/2, 1/2D, 1 bar, 2 bars, 4 bars, 8 bars or 16 bars.</li>
+<li><strong>WIDTH</strong>: the pulse width, or the lean of the triangle and saw shapes (50% is even). Shown for
+those shapes only.</li>
+<li><strong>PHASE</strong>: where in its cycle the LFO starts, in 15° steps.</li>
+</ul>
+<p>The round button (or "Tn Button") starts and stops the LFO: "LFO RUNNING · press to stop". A stopped LFO sends the
+raw knob. Holding the button for 0.8 seconds, or ✕, turns LFO mode off; the recording stays.</p>
+<p>In LFO mode the knob drives the RATE, relative like in playback, so a mapped controller knob plays the rate. The big
+knob shows one cycle of the shape with a dot at the LFO's position, and the curve shows the cycle. MIN and MAX set the
+LFO's range; SPEED and loop trim do not apply.</p>
+
+<h2 id="lane-settings">7. Lane settings</h2>
+<figure><img src="img/lane-settings.png" width="1000" height="627" alt="The lane settings popover: MODE RECORD or LFO, NAME, MIDI CHANNEL, CC NUMBER, KNOB IN PLAYBACK, COLOUR and the AUM mapping hint."><figcaption>Lane settings, on iOS.</figcaption></figure>
+<p>Tap the sliders icon (in the lane's row or in the header) to open them. Tap DONE or anywhere outside to close.</p>
+<ul>
+<li><strong>MODE</strong>: RECORD or LFO.</li>
+<li><strong>NAME</strong>: tap it to type a name with the keyboard (up to 31 bytes, fewer letters with accents or
+emoji). Return or a tap elsewhere keeps it. An empty name shows "Lane 1", "Lane 2" and so on.</li>
+<li><strong>MIDI CHANNEL</strong> (1 to 16) and <strong>CC NUMBER</strong> (0 to 127): where the lane sends. Use ‹ and
+›, hold to repeat, or drag up and down on the value. Tap the value to type it on the number pad, then OK. Double tap
+the value to reset it.</li>
+<li><strong>KNOB IN PLAYBACK</strong>: Speed, Min, Max or Off (see <a href="#playback">Playback control</a>). Tap the
+word to step through them. Not shown in LFO mode.</li>
+<li><strong>COLOUR</strong>: thirteen colours. The lane's colour is used for its knob arc, its curves and its square
+in the collapsed list.</li>
+<li><strong>LFO mode</strong> adds SHAPE, RATE, WIDTH and PHASE (see <a href="#lfo">LFO mode</a>).</li>
+</ul>
+<p>On iOS the bottom of the popover reminds you how to map this lane in AUM: "MIDI Control → T1 Knob, T1 Button".</p>
+
+<h2 id="settings">8. Settings (the gear)</h2>
+<ul>
+<li><strong>Time signature</strong>: Host (follows the host; it shows the host's meter, for example "Host · 4/4"),
+or a fixed 2/4, 3/4, 4/4, 5/4, 6/4, 7/4, 3/8, 5/8, 6/8, 7/8, 9/8 or 12/8.</li>
+<li><strong>Sync grid</strong>: 1 bar (default) or 1 beat. Sync recordings start and end on this grid.</li>
+<li><strong>Fixed length</strong>: Free (default), or 1, 2, 4 or 8 bars (beats with a beat grid).</li>
+<li><strong>Late window</strong>: Off, 1/32, 1/16 (default) or 1/8.</li>
+<li><strong>Reset on transport start</strong>: On (default) or Off. In SYNC, every playing loop and running LFO starts
+again from its beginning when the host's transport starts.</li>
+</ul>
+<p>On desktop the settings also hold LEARN ANY CONTROL… (see <a href="#desktop">Desktop</a>).</p>
+
+<h2 id="midi">9. MIDI output</h2>
+<ul>
+<li>Each lane sends one controller: CC 0 to 127 on MIDI channel 1 to 16.</li>
+<li>By default every lane sends on channel 1, and lane n on CC 20 + n: lane 1 on CC 21, lane 2 on CC 22, up to lane 16
+on CC 36.</li>
+<li>A value is sent only when it changes, up to 100 times a second.</li>
+<li>CC numbers 0 to 31 always send fine 14-bit values: the CC itself plus its pair 32 higher (CC 1 and CC 33, for
+example). CC 32 to 127 send ordinary 7-bit values.</li>
+<li>MIDI coming in passes through unchanged, in order. On desktop, a control you have mapped with LEARN is used by
+Knob Recorder and not passed on.</li>
+</ul>
+
+<h2 id="params">10. Parameters for hosts</h2>
+<p>Every control a host can map or automate is a plugin parameter. All 16 lanes are always listed, even when fewer are
+shown, because iOS hosts keep the list fixed. Lane parameters start with the lane's number: "T1 …" to "T16 …".</p>
+<div class="table"><table>
+<tr><th>Per lane</th><th>What it does</th></tr>
+<tr><td>Tn Knob</td><td>The lane's knob: what is recorded; in playback it drives KNOB IN PLAYBACK; in LFO mode the rate.</td></tr>
+<tr><td>Tn Button</td><td>The transport: press to record, loop, stop, play; hold 0.8 s to clear. Needs press and release.</td></tr>
+<tr><td>Tn Speed, Tn Min, Tn Max</td><td>The SPEED, MIN and MAX knobs.</td></tr>
+<tr><td>Tn Out Ch, Tn Out CC</td><td>MIDI CHANNEL and CC NUMBER.</td></tr>
+<tr><td>Tn Knob In Playback</td><td>Speed, Min, Max or Off.</td></tr>
+<tr><td>Tn Loop Start, Tn Loop End</td><td>The START and END trim lines.</td></tr>
+<tr><td>Tn LFO</td><td>Off = RECORD, on = LFO mode.</td></tr>
+<tr><td>Tn LFO Shape, Tn LFO Rate, Tn LFO Sync, Tn LFO Width, Tn LFO Phase</td><td>The LFO. LFO Rate is used in FREE, LFO Sync (the note value) in SYNC.</td></tr>
+</table></div>
+<div class="table"><table>
+<tr><th>Global</th><th>What it does</th></tr>
+<tr><td>Tracks</td><td>How many lanes are shown, 1 to 16.</td></tr>
+<tr><td>Sync</td><td>FREE or SYNC.</td></tr>
+<tr><td>All Play, All Stop</td><td>PLAY ALL and STOP ALL.</td></tr>
+<tr><td>Time Signature, Sync Grid, Fixed Length, Late Window, Reset On Start</td><td>The settings under the gear.</td></tr>
+</table></div>
+<p>The lane colour and name are not host parameters; they are saved with the session.</p>
+
+<h2 id="state">11. What is saved</h2>
+<p>The host saves Knob Recorder with its session or project: every lane's recording, its name, its colour, all
+settings and parameter values, and on desktop your LEARN mappings. Save the session in your host to keep them. An LFO
+lane comes back stopped. Whether the lane list is collapsed is a preference of your device, not of the session.</p>
+
+<h2 id="desktop">12. Desktop: VST3, AU and CLAP</h2>
+<p>On macOS, Knob Recorder is a VST3, AU and CLAP MIDI plugin. The screen and everything above work the same, with a
+mouse: drag knobs up and down, hold Shift for fine steps, double click to reset. The window can be resized. Unlike on
+iOS, desktop has its own MIDI mapping:</p>
+<ul>
+<li><strong>A row's LEARN</strong> (or MAP in the LANES header) maps a lane in two steps: "Turn your knob", then
+"Press your button". The first knob you turn becomes the lane's KNOB, the first button you press its BUTTON. Tap a
+waiting card to skip it; CANCEL always works.</li>
+<li><strong>Lane settings</strong> also show KNOB and BUTTON rows: the MIDI channel and CC (tap CC to switch to a
+NOTE) of the control that drives them, "—" when nothing is mapped, LEARN to learn it, and MAP LANE for both steps.
+A long press on LEARN removes that mapping.</li>
+<li><strong>Gear &gt; LEARN ANY CONTROL…</strong> maps any other control: FREE | SYNC, PLAY ALL, the SPEED, MIN and MAX
+knobs, and so on. Click a control, then move or press the control on your MIDI device. Mapped controls show a tag
+such as "CC 71 ×"; click the × (or right click the control) to remove it, or use CLEAR ONE. DONE or Escape ends
+it.</li>
+</ul>
+<p>A CC drives a knob directly; a note presses a button (or sets a knob by its velocity). For a BUTTON, a CC of 64 or
+more is pressed and below 64 released; a note-on presses and its note-off releases. One control drives one parameter,
+up to 256 mappings. The mappings are saved with the plugin's state. The host's own automation and MIDI mapping of the
+<a href="#params">parameters</a> work too.</p>
+
+<h2 id="hosts">13. Other hosts on iOS</h2>
+<p>On iOS, Knob Recorder is an Audio Unit (AUv3) MIDI effect, listed as "Leo Mirabal: Knob Recorder". The Knob Recorder
+app on your home screen only shows information: the plugin runs inside a host. It has no LEARN of its own on iOS: map
+the parameters in your host.</p>
+<p><strong>Logic Pro for iPad:</strong> on a Software Instrument track, open the Plug-ins, tap the MIDI FX slot and
+choose Audio Units, Leo Mirabal, Knob Recorder. Its output goes to the track's instrument; set MIDI CHANNEL to the
+channel the instrument listens on.</p>
+<p>GarageBand does not load Audio Unit MIDI effects.</p>
+
+<h2 id="tips">14. Tips and troubleshooting</h2>
+<p><strong>Nothing is heard.</strong> Knob Recorder sends MIDI CC, no sound. Route its MIDI output to an instrument in
+your host, check the lane's MIDI CHANNEL and CC NUMBER match what the instrument listens to, and play a note.</p>
+<p><strong>The button records, then clears, or acts twice.</strong> "Tn Button" needs a press and a release, like a
+momentary button. Map it as momentary, not as a toggle. A button that only sends presses never releases, and a held
+button clears after 0.8 seconds.</p>
+<p><strong>Pressing the button does nothing in SYNC.</strong> The lane is armed and waits for the next bar. Start the
+host's transport, or switch to FREE.</p>
+<p><strong>The knob does not record while the lane plays.</strong> That is by design: in playback the knob drives
+speed, MIN or MAX. Press the button to stop, hold it to clear, or set KNOB IN PLAYBACK to Off.</p>
+<p><strong>My recording sounds squeezed.</strong> Check MIN and MAX; they apply during playback.</p>
+<p><strong>AUM's window is very wide.</strong> Knob Recorder keeps its layout at a comfortable width and centres it;
+the sides stay empty. Make the window taller for bigger controls.</p>
+<p><strong>The loop drifts from the song.</strong> Use SYNC: loops then start and end on bar lines and stay locked to
+the transport.</p>
+
+<h2 id="support">15. Support</h2>
+<p>Questions: <a href="https://github.com/leonardoMirabal/leo-ios-apps/issues/new?template=knob-recorder.yml">open an issue</a>.</p>
+
+<footer>© 2026 Leonardo Mirabal</footer>
+</main>
+</body>
+</html>
